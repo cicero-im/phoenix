@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from typing import Any, Dict, List
 
 import pypistats
-import requests
+from security import safe_requests
 
 GITHUB_API_URL = "https://api.github.com"
 REPO = "Arize-ai/phoenix"
@@ -24,7 +24,7 @@ def get_stars(repo: str) -> List[Dict[str, Any]]:
     stars = []
     page = 1
     while True:
-        response = requests.get(
+        response = safe_requests.get(
             f"{GITHUB_API_URL}/repos/{repo}/stargazers",
             headers=headers,
             params={"per_page": 100, "page": page},
@@ -73,7 +73,7 @@ def pull_npm_metrics() -> None:
 
     def get_npm_downloads(package: str, start_date: str, end_date: str) -> int:
         url = f"{NPM_API_URL}/{start_date}:{end_date}/{package}"
-        response = requests.get(url)
+        response = safe_requests.get(url)
         if response.status_code == 200:
             downloads = response.json().get("downloads", 0)
             return int(downloads) if isinstance(downloads, int) else 0

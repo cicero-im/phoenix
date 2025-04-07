@@ -13,7 +13,6 @@ from typing import Dict, List
 import cohere
 import numpy as np
 import pandas as pd
-import requests
 import tiktoken
 from bs4 import BeautifulSoup
 from llama_index.core import (
@@ -55,6 +54,7 @@ from phoenix.evals import (
     llm_classify,
 )
 from phoenix.evals.models import BaseModel, set_verbosity
+from security import safe_requests
 
 endpoint = "http://127.0.0.1:6006/v1/traces"
 tracer_provider = TracerProvider()
@@ -175,7 +175,7 @@ def concatenate_and_truncate_chunks(chunks: List[str], model: BaseModel, token_b
 def get_urls(base_url: str) -> List[str]:
     if not base_url.endswith("/"):
         base_url = base_url + "/"
-    page = requests.get(f"{base_url}sitemap.xml")
+    page = safe_requests.get(f"{base_url}sitemap.xml")
     scraper = BeautifulSoup(page.content, "xml")
 
     urls_from_xml = []
