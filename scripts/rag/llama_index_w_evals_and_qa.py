@@ -55,6 +55,7 @@ from phoenix.evals import (
     llm_classify,
 )
 from phoenix.evals.models import BaseModel, set_verbosity
+import fickling
 
 endpoint = "http://127.0.0.1:6006/v1/traces"
 tracer_provider = TracerProvider()
@@ -549,7 +550,7 @@ def main():
         logger.info("LOADING DOCUMENTS FROM FILE")
         logger.info("Opening raw_documents.pkl")
         with open(raw_docs_filepath, "rb") as file:
-            documents = pickle.load(file)
+            documents = fickling.load(file)
 
     # convert legacy documents to new format
     documents = [Document(**document.__dict__) for document in documents]
