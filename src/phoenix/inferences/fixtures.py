@@ -525,7 +525,7 @@ class Metadata(NamedTuple):
         data_file_path.parents[0].mkdir(parents=True, exist_ok=True)
         if data_file_path.is_file() and md5_file.is_file():
             with open(md5_file, "r") as f:
-                if f.readline() == self.md5Hash:
+                if f.readline(5_000_000) == self.md5Hash:
                     return data_file_path
         request.urlretrieve(self.mediaLink, data_file_path)
         with open(md5_file, "w") as f:
