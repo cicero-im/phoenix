@@ -391,7 +391,7 @@ def _send_eval_protos(
                 "Content-Type": "application/x-protobuf",
                 "Content-Encoding": "gzip",
             },
-        )
+        timeout=60)
 
 
 if __name__ == "__main__":

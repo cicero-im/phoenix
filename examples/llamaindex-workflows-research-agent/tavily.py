@@ -20,7 +20,7 @@ async def get_docs_from_tavily_search(sub_query: str, visited_urls: set[str]):
 
     docs = []
     print(f"\n> Searching Tavily for sub query: {sub_query}\n")
-    response = requests.post(base_url, headers=headers, json=data)
+    response = requests.post(base_url, headers=headers, json=data, timeout=60)
     if response.status_code == 200:
         search_results = response.json().get("results", [])
         for search_result in search_results:

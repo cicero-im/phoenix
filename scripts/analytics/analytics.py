@@ -28,7 +28,7 @@ def get_stars(repo: str) -> List[Dict[str, Any]]:
             f"{GITHUB_API_URL}/repos/{repo}/stargazers",
             headers=headers,
             params={"per_page": 100, "page": page},
-        )
+        timeout=60)
         if response.status_code != 200:
             break
         data = response.json()
@@ -73,7 +73,7 @@ def pull_npm_metrics() -> None:
 
     def get_npm_downloads(package: str, start_date: str, end_date: str) -> int:
         url = f"{NPM_API_URL}/{start_date}:{end_date}/{package}"
-        response = requests.get(url)
+        response = requests.get(url, timeout=60)
         if response.status_code == 200:
             downloads = response.json().get("downloads", 0)
             return int(downloads) if isinstance(downloads, int) else 0

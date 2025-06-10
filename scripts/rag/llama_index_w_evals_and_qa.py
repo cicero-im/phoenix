@@ -175,7 +175,7 @@ def concatenate_and_truncate_chunks(chunks: List[str], model: BaseModel, token_b
 def get_urls(base_url: str) -> List[str]:
     if not base_url.endswith("/"):
         base_url = base_url + "/"
-    page = requests.get(f"{base_url}sitemap.xml")
+    page = requests.get(f"{base_url}sitemap.xml", timeout=60)
     scraper = BeautifulSoup(page.content, "xml")
 
     urls_from_xml = []
