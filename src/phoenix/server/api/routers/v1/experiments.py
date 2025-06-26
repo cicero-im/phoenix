@@ -1,5 +1,4 @@
 from datetime import datetime
-from random import getrandbits
 from typing import Any, Optional
 
 from fastapi import APIRouter, HTTPException, Path
@@ -17,12 +16,13 @@ from phoenix.server.dml_event import ExperimentInsertEvent
 
 from .models import V1RoutesBaseModel
 from .utils import ResponseBody, add_errors_to_responses
+import secrets
 
 router = APIRouter(tags=["experiments"], include_in_schema=True)
 
 
 def _short_uuid() -> str:
-    return str(getrandbits(32).to_bytes(4, "big").hex())
+    return str(secrets.SystemRandom().getrandbits(32).to_bytes(4, "big").hex())
 
 
 def _generate_experiment_name(dataset_name: str) -> str:
@@ -152,7 +152,7 @@ async def create_experiment(
 
         # generate a semi-unique name for the experiment
         experiment_name = request_body.name or _generate_experiment_name(dataset_name)
-        project_name = f"Experiment-{getrandbits(96).to_bytes(12, 'big').hex()}"
+        project_name = f"Experiment-{secrets.SystemRandom().getrandbits(96).to_bytes(12, 'big').hex()}"
         project_description = (
             f"dataset_id: {dataset_globalid}\ndataset_version_id: {dataset_version_globalid}"
         )

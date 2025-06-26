@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import json
 from enum import Enum
-from random import randint, random
 from secrets import token_hex
 from typing import TYPE_CHECKING, Any, Iterable, Mapping, Optional, Union, cast
 
@@ -26,6 +25,7 @@ from phoenix.client.helpers.sdk.openai.chat import (
     to_chat_messages_and_kwargs,
 )
 from phoenix.client.utils.template_formatters import NO_OP_FORMATTER
+import secrets
 
 if TYPE_CHECKING:
     from openai.types.chat import (
@@ -384,9 +384,9 @@ class TestCompletionCreateParamsBase:
                     },
                     {"role": "user", "content": "{{ statement }}"},
                 ],
-                "temperature": random(),
-                "max_completion_tokens": randint(1, 256),
-                "top_p": random(),
+                "temperature": secrets.SystemRandom().random(),
+                "max_completion_tokens": secrets.SystemRandom().randint(1, 256),
+                "top_p": secrets.SystemRandom().random(),
             },
             {
                 "model": token_hex(8),
@@ -406,9 +406,9 @@ class TestCompletionCreateParamsBase:
                         create_model("Response", ui=(_UI, ...)),
                     ),
                 ),
-                "temperature": random(),
-                "max_completion_tokens": randint(1, 256),
-                "top_p": random(),
+                "temperature": secrets.SystemRandom().random(),
+                "max_completion_tokens": secrets.SystemRandom().randint(1, 256),
+                "top_p": secrets.SystemRandom().random(),
             },
             {
                 "model": token_hex(8),
@@ -420,9 +420,9 @@ class TestCompletionCreateParamsBase:
                 ],
                 "tools": _TOOLS,
                 "tool_choice": "required",
-                "temperature": random(),
-                "max_completion_tokens": randint(1, 256),
-                "top_p": random(),
+                "temperature": secrets.SystemRandom().random(),
+                "max_completion_tokens": secrets.SystemRandom().randint(1, 256),
+                "top_p": secrets.SystemRandom().random(),
             },
             {
                 "model": token_hex(8),
@@ -442,9 +442,9 @@ class TestCompletionCreateParamsBase:
                         create_model("Response", ui=(_UI, ...)),
                     ),
                 ),
-                "temperature": random(),
-                "max_tokens": randint(1, 256),
-                "top_p": random(),
+                "temperature": secrets.SystemRandom().random(),
+                "max_tokens": secrets.SystemRandom().randint(1, 256),
+                "top_p": secrets.SystemRandom().random(),
             },
             {
                 "model": token_hex(8),
@@ -456,9 +456,9 @@ class TestCompletionCreateParamsBase:
                 ],
                 "tools": _TOOLS,
                 "tool_choice": "required",
-                "temperature": random(),
-                "max_tokens": randint(1, 256),
-                "top_p": random(),
+                "temperature": secrets.SystemRandom().random(),
+                "max_tokens": secrets.SystemRandom().randint(1, 256),
+                "top_p": secrets.SystemRandom().random(),
             },
         ],
     )

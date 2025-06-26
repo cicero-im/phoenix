@@ -6,7 +6,6 @@ from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from io import StringIO
-from random import getrandbits
 from tempfile import NamedTemporaryFile
 from time import sleep, time
 from typing import (
@@ -30,6 +29,7 @@ from phoenix.trace.utils import (
     json_lines_to_df,
     parse_file_extension,
 )
+import secrets
 
 logger = logging.getLogger(__name__)
 
@@ -526,8 +526,8 @@ def reset_fixture_span_ids_and_timestamps(
 
 
 def _new_trace_id() -> str:
-    return hexlify(getrandbits(128).to_bytes(16, "big")).decode()
+    return hexlify(secrets.SystemRandom().getrandbits(128).to_bytes(16, "big")).decode()
 
 
 def _new_span_id() -> str:
-    return hexlify(getrandbits(64).to_bytes(8, "big")).decode()
+    return hexlify(secrets.SystemRandom().getrandbits(64).to_bytes(8, "big")).decode()

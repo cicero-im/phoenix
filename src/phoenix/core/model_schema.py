@@ -11,7 +11,6 @@ from datetime import datetime, timedelta, timezone
 from enum import Enum, IntEnum, auto, unique
 from functools import cached_property
 from itertools import chain, groupby, repeat, starmap
-from random import random
 from typing import (
     Any,
     BinaryIO,
@@ -41,6 +40,7 @@ from wrapt import ObjectProxy
 
 from phoenix.config import GENERATED_INFERENCES_NAME_PREFIX
 from phoenix.datetime_utils import floor_to_minute
+import secrets
 
 
 class DimensionRole(IntEnum): ...
@@ -103,7 +103,7 @@ def _rand_str() -> str:
     dataframe, such that it won't conflict with the existing column names.
     It's intended to be short and gibberish looking.
     """
-    return hex(int(random() * 1e9))
+    return hex(int(secrets.SystemRandom().random() * 1e9))
 
 
 @dataclass(frozen=True)

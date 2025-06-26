@@ -5,7 +5,6 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime
 from functools import cached_property
 from itertools import chain
-from random import randint, random
 from types import MappingProxyType
 from typing import Any, Optional, cast
 
@@ -30,6 +29,7 @@ from phoenix.trace.attributes import (
 from phoenix.trace.dsl import SpanFilter
 from phoenix.trace.dsl.filter import Projector
 from phoenix.trace.schemas import ATTRIBUTE_PREFIX
+import secrets
 
 DEFAULT_SPAN_LIMIT = 1000
 
@@ -94,7 +94,7 @@ class _HasTmpSuffix(_Base):
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        object.__setattr__(self, "_tmp_suffix", f"{randint(0, 10**6):06d}")
+        object.__setattr__(self, "_tmp_suffix", f"{secrets.SystemRandom().randint(0, 10**6):06d}")
 
     def _remove_tmp_suffix(self, name: str) -> str:
         if name.endswith(self._tmp_suffix):
@@ -126,7 +126,7 @@ class Explosion(_HasTmpSuffix, Projection):
         position_prefix = _PRESCRIBED_POSITION_PREFIXES.get(self.key, "")
         object.__setattr__(self, "_position_prefix", position_prefix)
         object.__setattr__(self, "_primary_index", Projection(self.primary_index_key))
-        object.__setattr__(self, "_array_tmp_col_label", f"__array_tmp_col_{random()}")
+        object.__setattr__(self, "_array_tmp_col_label", f"__array_tmp_col_{secrets.SystemRandom().random()}")
 
     @cached_property
     def index_keys(self) -> list[str]:
@@ -290,7 +290,7 @@ class Concatenation(_HasTmpSuffix, Projection):
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        object.__setattr__(self, "_array_tmp_col_label", f"__array_tmp_col_{random()}")
+        object.__setattr__(self, "_array_tmp_col_label", f"__array_tmp_col_{secrets.SystemRandom().random()}")
 
     def with_separator(self, separator: str = "\n\n") -> "Concatenation":
         return replace(self, separator=separator)
@@ -440,7 +440,7 @@ class SpanQuery(_HasTmpSuffix):
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        object.__setattr__(self, "_pk_tmp_col_label", f"__pk_tmp_col_{random()}")
+        object.__setattr__(self, "_pk_tmp_col_label", f"__pk_tmp_col_{secrets.SystemRandom().random()}")
 
     def __bool__(self) -> bool:
         return bool(self._select) or bool(self._filter) or bool(self._explode) or bool(self._concat)

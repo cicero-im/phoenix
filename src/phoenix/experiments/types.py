@@ -16,7 +16,6 @@ from datetime import datetime
 from enum import Enum
 from functools import cached_property
 from importlib.metadata import version
-from random import getrandbits
 from typing import Any, Optional, TypeVar, Union, cast, overload
 
 import pandas as pd
@@ -25,6 +24,7 @@ from wrapt import ObjectProxy
 
 from phoenix.datetime_utils import local_now
 from phoenix.experiments.utils import get_experiment_url
+import secrets
 
 
 class AnnotatorKind(Enum):
@@ -61,7 +61,7 @@ DRY_RUN: ExperimentId = "DRY_RUN"
 
 
 def _dry_run_id() -> str:
-    suffix = getrandbits(24).to_bytes(3, "big").hex()
+    suffix = secrets.SystemRandom().getrandbits(24).to_bytes(3, "big").hex()
     return f"{DRY_RUN}_{suffix}"
 
 

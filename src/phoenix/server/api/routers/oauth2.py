@@ -1,7 +1,6 @@
 import re
 from dataclasses import dataclass
 from datetime import timedelta
-from random import randrange
 from typing import Any, Optional, TypedDict
 from urllib.parse import unquote, urlparse
 
@@ -43,6 +42,7 @@ from phoenix.server.rate_limiters import (
     fastapi_route_rate_limiter,
 )
 from phoenix.server.types import TokenStore
+import secrets
 
 _LOWERCASE_ALPHANUMS_AND_UNDERSCORES = r"[a-z0-9_]+"
 
@@ -467,7 +467,7 @@ def _with_random_suffix(string: str) -> str:
     """
     Appends a random suffix.
     """
-    return f"{string}-{randrange(10_000, 100_000)}"
+    return f"{string}-{secrets.SystemRandom().randrange(10_000, 100_000)}"
 
 
 def _is_oauth2_state_payload(maybe_state_payload: Any) -> TypeGuard[_OAuth2StatePayload]:
